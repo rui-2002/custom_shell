@@ -1,5 +1,5 @@
 import sys
-
+import os
 
 def main():
     builtins=["echo","exit","type"]
@@ -15,7 +15,18 @@ def main():
             if arg in builtins:
                 print(f"{arg} is a shell builtin")
             else:
-                print(f"{arg}: not found")
+                path=os.environ.get("PATH","")
+                directories=path.split(os.pathsep)
+                found=False
+                for dir in directories:
+                    full_path=os.path.join(dir,arg)
+                    if os.path.isfile(full_path) and os.access(full_path,os.X_OK):
+                        print(f"{arg} is {full_path}")
+                        found=True
+                        break
+                
+                if not found:
+                    print(f"{arg}: not found")
         elif command == "exit":
             break
         else:
