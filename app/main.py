@@ -1,5 +1,6 @@
 import sys
 import os
+import subprocess
 
 def main():
     builtins=["echo","exit","type"]
@@ -30,7 +31,34 @@ def main():
         elif command == "exit":
             break
         else:
-            print(f"{command}: command not found")
+            parts=command.split()
+            arg=parts[0]
+            path=os.environ.get("PATH","")
+            directories=path.split(os.pathsep)
+            found=False
+            for dir in directories:
+                full_path=os.path.join(dir,arg)
+                if os.path.isfile(full_path) and os.access(full_path,os.X_OK):
+                    subprocess.run(parts)
+                    found=True
+                    break
+                
+            if not found:
+                print(f"{arg}: not found")
+            
+            
+
+
+
+
+
+
+
+
+
+
+
+            
         
     pass
 
