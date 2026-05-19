@@ -4,7 +4,7 @@ import subprocess
 
 
 def main():
-    builtins = ["echo", "exit", "type", "pwd"]
+    builtins = ["echo", "exit", "type", "pwd","cd"]
     while True:
 
         sys.stdout.write("$ ")
@@ -31,6 +31,13 @@ def main():
                     print(f"{arg}: not found")
         elif command == "pwd":
             print(os.getcwd())
+        elif command.startswith("cd"):
+            arg = command[3:].strip()
+            if os.path.isdir(arg):
+                os.chdir(arg)
+            else:
+                print(f"cd: {arg}: No such file or directory",file=sys.stderr)
+    
         elif command == "exit":
             break
         else:
