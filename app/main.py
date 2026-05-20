@@ -35,6 +35,8 @@ def main():
             arg = command[3:].strip()
             if os.path.isdir(arg):
                 os.chdir(arg)
+            elif arg.startswith("~"):
+                os.chdir(os.getenv("HOME"))
             else:
                 print(f"cd: {arg}: No such file or directory",file=sys.stderr)
     
