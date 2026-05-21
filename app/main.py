@@ -2,6 +2,22 @@ import sys
 import os
 import subprocess
 
+def parse_args(command):
+    args = []
+    current = ""
+    in_quotes = False
+    for char in command:
+        if char == "'":
+            in_quotes = not in_quotes
+        elif char == " " and not in_quotes:
+            if current:
+                args.append(current)
+                current = ""
+        else:
+            current += char
+    if current:
+        args.append(current)
+    return args
 
 def main():
     builtins = ["echo", "exit", "type", "pwd","cd"]
@@ -11,7 +27,10 @@ def main():
         command = input()
 
         if command.startswith("echo"):
-            print(command[5:])
+            arg=command[5:]
+            print(" ".join(parse_args(arg)))
+            
+
         elif command.startswith("type"):
             arg = command[5:]
             if arg in builtins:
@@ -43,7 +62,7 @@ def main():
         elif command == "exit":
             break
         else:
-            parts = command.split()
+            parts = parse_args(command)
             arg = parts[0]
             path = os.environ.get("PATH", "")
             directories = path.split(os.pathsep)
